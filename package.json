@@ -1,0 +1,18 @@
+{
+  "name": "jeswanthkavi-portfolio",
+  "version": "1.0.0",
+  "description": "Jeswanthkavi A - Generative AI Engineer & Backend Developer Portfolio",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "generative-ai",
+    "rag",
+    "fastapi",
+    "pgvector"
+  ],
+  "author": "Jeswanthkavi A",
+  "license": "MIT"
+}
