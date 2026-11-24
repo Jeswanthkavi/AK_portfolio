@@ -1,10 +1,10 @@
 /* ===================================================================
-   JESWANTHKAVI A - MAIN INTERACTION CONTROLLER
-   Typing effect, 3D tilt, RAG simulation, toast, project filters, modal
+   JESWANTHKAVI A - EDITORIAL PORTFOLIO CONTROLLER
+   Clean tactile interactions, typing effect, project filtering, modal, copy
    =================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Dynamic Year
+  // 1. Current Year
   const currentYearEl = document.getElementById('currentYear');
   if (currentYearEl) {
     currentYearEl.textContent = new Date().getFullYear();
@@ -15,34 +15,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const roles = [
     'Generative AI Engineer',
     'RAG & LLM Systems Architect',
-    'FastAPI & Real-Time Specialist',
+    'FastAPI & Backend Specialist',
     'pgvector & Supabase Developer'
   ];
 
   let roleIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  let typeSpeed = 90;
+  let typeSpeed = 85;
 
   function typeRole() {
     const current = roles[roleIndex];
     if (isDeleting) {
       dynamicRole.textContent = current.substring(0, charIndex - 1);
       charIndex--;
-      typeSpeed = 45;
+      typeSpeed = 40;
     } else {
       dynamicRole.textContent = current.substring(0, charIndex + 1);
       charIndex++;
-      typeSpeed = 90;
+      typeSpeed = 85;
     }
 
     if (!isDeleting && charIndex === current.length) {
       isDeleting = true;
-      typeSpeed = 1800; // Pause at end of word
+      typeSpeed = 2000; // Pause at end of title
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
       roleIndex = (roleIndex + 1) % roles.length;
-      typeSpeed = 400;
+      typeSpeed = 350;
     }
 
     setTimeout(typeRole, typeSpeed);
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileMenu.classList.toggle('hidden');
     });
 
-    // Close on clicking links
+    // Close on clicking nav links
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Project Filtering
+  // 4. Project Category Filtering
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -85,10 +85,10 @@ document.addEventListener('DOMContentLoaded', () => {
           }, 10);
         } else {
           card.style.opacity = '0';
-          card.style.transform = 'translateY(10px)';
+          card.style.transform = 'translateY(8px)';
           setTimeout(() => {
             card.style.display = 'none';
-          }, 250);
+          }, 200);
         }
       });
     });
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function showToast(message) {
     if (!toast) return;
     toast.innerHTML = `
-      <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
       </svg>
       <span>${message}</span>
@@ -107,10 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
     toast.classList.add('show');
     setTimeout(() => {
       toast.classList.remove('show');
-    }, 3000);
+    }, 2800);
   }
 
-  // 6. Copy to Clipboard Buttons
+  // 6. Copy to Clipboard
   const copyBtns = document.querySelectorAll('.copy-btn');
   copyBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -120,8 +120,8 @@ document.addEventListener('DOMContentLoaded', () => {
           showToast(`Copied to clipboard: ${textToCopy}`);
           const originalText = btn.textContent;
           btn.textContent = 'Copied!';
-          btn.style.borderColor = 'rgba(56, 189, 248, 0.5)';
-          btn.style.color = '#38bdf8';
+          btn.style.borderColor = '#047857';
+          btn.style.color = '#047857';
           setTimeout(() => {
             btn.textContent = originalText;
             btn.style.borderColor = '';
@@ -132,24 +132,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Interactive RAG Simulator Widget
+  // 7. Interactive RAG Simulator
   const triggerRagSim = document.getElementById('triggerRagSim');
   const ragSimText = document.getElementById('ragSimText');
   const sampleQueries = [
     {
-      query: "sem_query --doc=financial_audit",
-      chunk: "Matched chunk: \"Q4 enterprise revenue growth & margin...\"",
+      query: "sem_query --doc=sec_audit",
+      chunk: "Chunk: \"Zero-trust RBAC with Supabase RLS isolation...\"",
       stats: "⚡ Similarity: 0.942 | Latency: 142ms | pgvector (768-D)"
     },
     {
-      query: "sem_query --doc=cybersec_policy",
-      chunk: "Matched chunk: \"Zero-trust RBAC with Supabase RLS isolation...\"",
+      query: "sem_query --doc=financial_forecasting",
+      chunk: "Chunk: \"LSTM & Transformer sequential volatility modeling...\"",
       stats: "⚡ Similarity: 0.968 | Latency: 98ms | pgvector (768-D)"
     },
     {
-      query: "sem_query --doc=websocket_cluster",
-      chunk: "Matched chunk: \"FastAPI async connection broker & event loop...\"",
-      stats: "⚡ Similarity: 0.915 | Latency: 112ms | pgvector (768-D)"
+      query: "sem_query --doc=fastapi_websockets",
+      chunk: "Chunk: \"High-throughput broker & connection pooling...\"",
+      stats: "⚡ Similarity: 0.925 | Latency: 110ms | pgvector (768-D)"
     }
   ];
   let simIndex = 0;
@@ -159,18 +159,18 @@ document.addEventListener('DOMContentLoaded', () => {
       simIndex = (simIndex + 1) % sampleQueries.length;
       const sample = sampleQueries[simIndex];
       ragSimText.innerHTML = `
-        <span class="text-slate-400 font-mono text-[10px]">Processing 768-D cosine distance...</span>
+        <span class="text-slate-400 font-mono text-[10px]">Evaluating 768-D cosine distance...</span>
       `;
       setTimeout(() => {
         ragSimText.innerHTML = `
           ✓ ${sample.chunk}<br>
-          <span class="text-emerald-400 font-semibold">${sample.stats}</span>
+          <span class="text-tangerine-400 font-medium">${sample.stats}</span>
         `;
-      }, 400);
+      }, 350);
     });
   }
 
-  // 8. Contact Form Handler (Direct Recruiter mailto fallback)
+  // 8. Contact Form Handler (Email redirect)
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -181,10 +181,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(
-        `Hi Jeswanthkavi,\n\n${message}\n\nFrom: ${name} (${email})`
+        `Hi Jeswanthkavi,\n\n${message}\n\nSender: ${name} (${email})`
       );
 
-      showToast('Opening email client...');
+      showToast('Opening your email client...');
       window.location.href = `mailto:jeswanthkavia17@gmail.com?subject=${subject}&body=${body}`;
     });
   }
@@ -213,36 +213,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 10. Subtle 3D Card Hover Tilt (Desktop Only)
-  if (window.innerWidth > 1024) {
-    const tiltCards = document.querySelectorAll('.glass-project-panel, .glass-hero-card');
-    tiltCards.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -4;
-        const rotateY = ((x - centerX) / centerX) * 4;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
-  }
-
-  // 11. Scrollspy for Active Nav Link
+  // 10. Scrollspy for Active Navigation Link
   const sections = document.querySelectorAll('section[id]');
   const navItems = document.querySelectorAll('.nav-item');
 
   window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
+      const sectionTop = section.offsetTop - 100;
       if (window.pageYOffset >= sectionTop) {
         current = section.getAttribute('id');
       }
