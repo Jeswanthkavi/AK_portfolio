@@ -48,6 +48,7 @@ portfolio/
 
 1. **Personal Document RAG Engine (AK-RAG)**:
    - 768-dimensional dense vector embeddings on pgvector, Supabase RLS zero-trust multi-tenancy, sub-second grounded responses.
+   - Live Demo: [rag-app-db2l.onrender.com](https://rag-app-db2l.onrender.com/)
    - Code: [GitHub Repo](https://github.com/Jeswanthkavi/Rag_app_repo)
 
 2. **Samaya Makeovers / Be Natural Beauty Salon (Freelance Client Project)**:
@@ -55,10 +56,19 @@ portfolio/
    - Live Demo: [samayaparlour.vercel.app](https://samayaparlour.vercel.app)
    - Code: [GitHub Repo](https://github.com/Jeswanthkavi/parlour_website)
 
-3. **Infosys Springboard (Python Developer Intern)**:
-   - ChatterBox real-time communication platform using FastAPI, WebSockets, JWT auth, RBAC, SQLAlchemy, and SQLite.
+3. **AI Email Summarizer & Telegram Digest Agent**:
+   - Automated workflow to classify, extract, and summarize unread emails with action items delivered via Telegram bots.
+   - Code: [GitHub Repo](https://github.com/Jeswanthkavi/Email_summarizer)
 
-4. **Tamilzorous Technologies (Python Developer Intern)**:
+4. **Real-Time Interactive Chat Application**:
+   - High-throughput WebSocket messaging hub with private 1-on-1 rooms, group chats, typing indicators, and moderation suite.
+   - Code: [GitHub Repo](https://github.com/Jeswanthkavi/websocket_chatter_box)
+
+5. **Infosys Springboard (Python Developer Intern)**:
+   - ChatterBox real-time communication platform using FastAPI, WebSockets, JWT auth, RBAC, SQLAlchemy, and SQLite.
+   - Code: [GitHub Repo](https://github.com/Jeswanthkavi/websocket_chatter_box)
+
+6. **Tamilzorous Technologies (Python Developer Intern)**:
    - Financial time-series forecasting using LSTM & Transformers.
    - Live Demo: [Reliance Industries Price Forecaster](https://stock-price-prediction-murex-five.vercel.app/)
 

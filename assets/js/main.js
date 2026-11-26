@@ -170,22 +170,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 8. Contact Form Handler (Email redirect)
+  // 8. Direct Contact Form Handler (FormSubmit.co API + Real Email Delivery)
   const contactForm = document.getElementById('contactForm');
+  const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+  const contactSubmitBtnText = document.getElementById('contactSubmitBtnText');
+  const formStatus = document.getElementById('formStatus');
+
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('senderName').value;
-      const email = document.getElementById('senderEmail').value;
-      const message = document.getElementById('senderMessage').value;
+      
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
 
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(
-        `Hi Jeswanthkavi,\n\n${message}\n\nSender: ${name} (${email})`
-      );
+      if (!name || !email || !message) {
+        showToast('Please fill in all fields before sending.');
+        return;
+      }
 
-      showToast('Opening your email client...');
-      window.location.href = `mailto:jeswanthkavia17@gmail.com?subject=${subject}&body=${body}`;
+      // UI: Loading State
+      if (contactSubmitBtn) contactSubmitBtn.disabled = true;
+      if (contactSubmitBtnText) contactSubmitBtnText.textContent = 'Sending Message...';
+      if (formStatus) {
+        formStatus.className = 'text-xs font-mono text-center p-3 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 block';
+        formStatus.innerHTML = '⏳ Delivering your message directly to Jeswanthkavi...';
+      }
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/jeswanthkavia17@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message,
+            _subject: `New Recruiter Inquiry: ${name} (Portfolio)`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+
+        if (response.ok) {
+          showToast('✅ Message sent directly to Jeswanthkavi!');
+          if (formStatus) {
+            formStatus.className = 'text-xs font-mono text-center p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 block';
+            formStatus.innerHTML = `✅ <strong>Message Delivered!</strong> Thank you <strong>${name}</strong>, your message has been sent directly to Jeswanthkavi's inbox.`;
+          }
+          contactForm.reset();
+        } else {
+          throw new Error('Form service error');
+        }
+      } catch (err) {
+        console.error('Contact form error:', err);
+        showToast('Direct delivery failed. Opening email client fallback...');
+        if (formStatus) {
+          formStatus.className = 'text-xs font-mono text-center p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-300 block';
+          formStatus.innerHTML = `⚠️ Could not reach server. <a href="mailto:jeswanthkavia17@gmail.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')')}" class="underline font-bold">Click here to send via mail client</a>.`;
+        }
+      } finally {
+        if (contactSubmitBtn) contactSubmitBtn.disabled = false;
+        if (contactSubmitBtnText) contactSubmitBtnText.textContent = 'Send Message Directly';
+      }
     });
   }
 
